@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коттеджный поселок «Ударник» | Самара, 1-я просека</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #1a3a32; --accent: #c8a96a; --bg-light: #f9f7f2; --text-dark: #2b2b2b; --text-light: #6b6b6b; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--primary); }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; padding: 14px 32px; background-color: var(--accent); color: var(--white); font-weight: 500; border-radius: 4px; transition: all 0.3s ease; border: 1px solid var(--accent); cursor: pointer; text-align: center; }
+        .btn:hover { background-color: transparent; color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,169,106,0.3); }
+        header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 10px 0; transition: all 0.4s ease; }
+        header.scrolled { background-color: var(--primary); padding: 6px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--white); letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: var(--white); font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .header-phone { color: var(--white); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+        .header-phone i { color: var(--accent); }
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; }
+        .hero { height: 100vh; min-height: 650px; background: linear-gradient(135deg, #0f241e 0%, #1a3a32 25%, #2c5549 50%, #3d6b5c 75%, #1a3a32 100%); background-size: 300% 300%; animation: gradientShift 12s ease infinite; display: flex; align-items: center; text-align: center; color: var(--white); position: relative; flex-direction: column; justify-content: center; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .hero-content { max-width: 800px; margin: 0 auto; padding-bottom: 60px; }
+        .hero h1 { font-size: 52px; color: var(--white); margin-bottom: 18px; line-height: 1.2; animation: fadeInUp 1s ease 0.2s both; }
+        .hero p { font-size: 18px; margin-bottom: 35px; font-weight: 300; opacity: 0.9; animation: fadeInUp 1s ease 0.4s both; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-badges { display: flex; justify-content: center; gap: 16px; margin-bottom: 35px; flex-wrap: wrap; animation: fadeInUp 1s ease 0.6s both; }
+        .badge { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); backdrop-filter: blur(5px); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); font-size: 13px; transition: all 0.3s ease; }
+        .badge:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .badge i { color: var(--accent); font-size: 16px; }
+        .hero .btn { animation: fadeInUp 1s ease 0.8s both; }
+        .scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.8); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: color 0.3s; animation: fadeInOnly 1s ease 1.2s both; }
+        @keyframes fadeInOnly { from { opacity: 0; } to { opacity: 1; } }
+        .scroll-down:hover { color: var(--accent); }
+        .scroll-down i { font-size: 20px; animation: bounceDown 2s ease-in-out infinite; }
+        @keyframes bounceDown { 0%, 100% { transform: translateY(0); opacity: 0.7; } 50% { transform: translateY(8px); opacity: 1; } }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 38px; margin-bottom: 12px; }
+        .section-header p { color: var(--text-light); font-size: 16px; max-width: 650px; margin: 0 auto; font-weight: 500; }
+        .infrastructure { padding: 90px 0; background-color: var(--bg-light); }
+        .infra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .infra-card { background: var(--white); padding: 32px 22px; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: center; }
+        .infra-card:hover { transform: translateY(-6px); box-shadow: 0 16px 35px rgba(0,0,0,0.12); }
+        .infra-icon { font-size: 32px; color: var(--primary); margin-bottom: 14px; width: 65px; height: 65px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-left: auto; margin-right: auto; transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease; }
+        .infra-card:hover .infra-icon { transform: scale(1.1) rotate(-5deg); background: var(--accent); color: var(--white); }
+        .infra-card h4 { font-size: 17px; margin-bottom: 8px; }
+        .infra-card p { color: var(--text-light); font-size: 13px; }
+        .houses-single { margin-top: 50px; }
+        .house-single-card { background: var(--white); border-radius: 8px; padding: 30px 40px; display: flex; align-items: center; gap: 25px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .house-single-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(0,0,0,0.1); }
+        .house-single-icon { flex-shrink: 0; width: 65px; height: 65px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--primary); transition: background 0.3s, color 0.3s, transform 0.3s; }
+        .house-single-card:hover .house-single-icon { background: var(--accent); color: var(--white); transform: rotate(8deg); }
+        .house-single-card h4 { font-size: 22px; margin-bottom: 0; }
+        .advantages { padding: 90px 0; background-color: var(--primary); color: var(--white); }
+        .advantages .section-header h2 { color: var(--white); }
+        .advantages .section-header p { color: rgba(255,255,255,0.7); }
+        .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .adv-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); padding: 35px 25px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s ease, background 0.3s ease; text-align: center; }
+        .adv-card:hover { transform: translateY(-6px) scale(1.02); background: rgba(255,255,255,0.12); }
+        .adv-icon { font-size: 32px; color: var(--accent); margin-bottom: 16px; transition: transform 0.4s ease; }
+        .adv-card:hover .adv-icon { transform: scale(1.2) rotate(5deg); }
+        .adv-card h4 { color: var(--white); font-size: 18px; margin-bottom: 8px; }
+        .adv-card p { color: rgba(255,255,255,0.7); font-size: 13px; }
+        .gallery { padding: 90px 0; background-color: var(--bg-light); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { position: relative; border-radius: 8px; overflow: hidden; height: 380px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.06); }
+        .insta-block { padding: 60px 0; background-color: var(--white); }
+        .insta-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+        .insta-text { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; justify-content: center; }
+        .insta-label { font-size: 20px; font-weight: 500; color: var(--primary); letter-spacing: 0.5px; }
+        .insta-handle { font-size: 22px; font-weight: 700; color: var(--accent); font-family: 'Playfair Display', serif; }
+        .insta-disclaimer { font-size: 10px; color: var(--text-light); max-width: 600px; line-height: 1.5; margin-top: 5px; }
+        .contacts { padding: 90px 0; background: linear-gradient(135deg, #0f241e, #1a3a32, #2c5549); color: var(--white); }
+        .contacts-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+        .contacts-inner h2 { color: var(--white); font-size: 38px; margin-bottom: 16px; }
+        .contacts-inner > p { color: rgba(255,255,255,0.8); margin-bottom: 35px; font-size: 16px; }
+        .contact-phone-big { display: inline-flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; color: var(--white); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); padding: 18px 36px; border-radius: 50px; transition: all 0.3s ease; margin-bottom: 35px; }
+        .contact-phone-big i { color: var(--accent); font-size: 24px; }
+        .contact-phone-big:hover { background: var(--accent); border-color: var(--accent); transform: scale(1.03); }
+        .contact-phone-big:hover i { color: var(--white); }
+        .contact-details { display: flex; justify-content: center; gap: 35px; flex-wrap: wrap; }
+        .contact-details-item { display: flex; align-items: center; gap: 8px; font-size: 15px; color: rgba(255,255,255,0.8); }
+        .contact-details-item i { color: var(--accent); font-size: 18px; }
+        footer { background-color: #111; color: rgba(255,255,255,0.6); padding: 40px 0 18px; font-size: 13px; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; padding-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 18px; flex-wrap: wrap; gap: 16px; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); font-weight: 700; }
+        .footer-logo span { color: var(--accent); }
+        .footer-phone { color: var(--white); font-size: 16px; font-weight: 500; }
+        .footer-bottom { text-align: center; font-size: 12px; }
+        .footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: underline; }
+        .floating-call { position: fixed; bottom: 25px; right: 25px; z-index: 1002; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 6px 20px rgba(200,169,106,0.5); transition: transform 0.3s ease, background 0.3s ease; animation: pulseCall 2s infinite; }
+        .floating-call:hover { transform: scale(1.1); background: var(--primary); }
+        @keyframes pulseCall { 0% { box-shadow: 0 0 0 0 rgba(200,169,106,0.6); } 70% { box-shadow: 0 0 0 18px rgba(200,169,106,0); } 100% { box-shadow: 0 0 0 0 rgba(200,169,106,0); } }
+        .fade-in { opacity: 0; transform: translateY(25px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 992px) { .hero h1 { font-size: 38px; } .infra-grid { grid-template-columns: repeat(2, 1fr); } .adv-grid { grid-template-columns: repeat(2, 1fr); } .gallery-grid { grid-template-columns: repeat(3, 1fr); } .gallery-item { height: 260px; } .contact-phone-big { font-size: 22px; padding: 14px 28px; } }
+        @media (max-width: 768px) { .header-phone { display: none; } .mobile-menu-btn { display: block; } nav { position: fixed; top: 0; right: -100%; width: 80%; max-width: 280px; height: 100vh; background-color: var(--primary); padding: 70px 25px 25px; transition: right 0.4s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 1001; } nav.active { right: 0; } nav ul { flex-direction: column; gap: 18px; } nav a { font-size: 16px; } .hero h1 { font-size: 28px; } .hero p { font-size: 15px; } .hero-badges { flex-direction: column; align-items: center; } .section-header h2 { font-size: 28px; } .infra-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .adv-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .infra-card { padding: 22px 14px; } .adv-card { padding: 24px 14px; } .infra-card h4 { font-size: 14px; } .infra-card p { font-size: 11px; } .adv-card h4 { font-size: 14px; } .adv-card p { font-size: 11px; } .infra-icon { width: 50px; height: 50px; font-size: 24px; margin-bottom: 10px; } .adv-icon { font-size: 26px; margin-bottom: 10px; } .gallery-grid { grid-template-columns: 1fr; } .gallery-item { height: 240px; } .house-single-card { flex-direction: column; text-align: center; padding: 22px; } .house-single-card h4 { font-size: 18px; } .contacts-inner h2 { font-size: 28px; } .contact-phone-big { font-size: 18px; padding: 12px 22px; } .contact-details { flex-direction: column; gap: 12px; } .footer-inner { flex-direction: column; text-align: center; } .floating-call { width: 52px; height: 52px; font-size: 20px; bottom: 18px; right: 18px; } .scroll-down { bottom: 18px; font-size: 10px; } .insta-label { font-size: 16px; } .insta-handle { font-size: 18px; } .insta-disclaimer { font-size: 9px; padding: 0 10px; } }
+        @media (max-width: 480px) { .infra-grid { gap: 10px; } .adv-grid { gap: 10px; } .infra-card { padding: 18px 10px; } .adv-card { padding: 20px 10px; } .infra-card h4 { font-size: 13px; } .infra-card p { font-size: 10px; line-height: 1.4; } .adv-card h4 { font-size: 13px; } .adv-card p { font-size: 10px; line-height: 1.4; } .infra-icon { width: 44px; height: 44px; font-size: 20px; } .adv-icon { font-size: 22px; } }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">УДАРНИК<span>.</span></div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#infrastructure">Инфраструктура</a></li>
+                    <li><a href="#advantages">Локация</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+79277061004" class="header-phone"><i class="fas fa-phone-alt"></i> +7 (927) 706-10-04</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Коттеджный поселок<br>бизнес-класса «Ударник»</h1>
+            <p>Географический центр Самары. Жизнь, где всё рядом.</p>
+            <div class="hero-badges">
+                <div class="badge"><i class="fas fa-tree"></i> Через дорогу — Загородный парк</div>
+                <div class="badge"><i class="fas fa-map-marker-alt"></i> 1-я просека, 16к42</div>
+            </div>
+            <a href="tel:+79277061004" class="btn">Позвонить для брони</a>
+        </div>
+        <a href="#infrastructure" class="scroll-down"><span>Листайте вниз</span><i class="fas fa-chevron-down"></i></a>
+    </section>
+    <section class="infrastructure" id="infrastructure">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Инфраструктура поселка</h2><p>Всё для отдыха, спорта и безопасной жизни</p></div>
+            <div class="infra-grid">
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-shield-alt"></i></div><h4>Охраняемая территория</h4><p>Круглосуточная охрана, видеонаблюдение и контрольно-пропускной режим.</p></div>
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-leaf"></i></div><h4>Озелененная зона</h4><p>Ухоженные газоны, вековые деревья, цветники и прогулочные аллеи.</p></div>
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-swimmer"></i></div><h4>Бассейн с лежаками</h4><p>Открытый бассейн с подогревом и комфортная зона отдыха.</p></div>
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-coffee"></i></div><h4>Лаунж-зона с фонтаном</h4><p>Уютное пространство для встреч и спокойного отдыха.</p></div>
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-child"></i></div><h4>Детская площадка</h4><p>Безопасные игровые комплексы, качели и песочницы.</p></div>
+                <div class="infra-card fade-in"><div class="infra-icon"><i class="fas fa-dumbbell"></i></div><h4>Спортивная площадка</h4><p>Тренажеры, воркаут-зона и площадка для игровых видов спорта.</p></div>
+            </div>
+            <div class="houses-single">
+                <div class="house-single-card fade-in">
+                    <div class="house-single-icon"><i class="fas fa-home"></i></div>
+                    <h4>Одноэтажные и двухэтажные коттеджи</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="advantages" id="advantages">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Идеальная локация</h2><p>Всё самое важное — в нескольких минутах от дома</p></div>
+            <div class="adv-grid">
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-tree"></i></div><h4>Загородный парк</h4><p>Прямо через дорогу. Более 50 гектаров зелени, озера и прогулочных аллей.</p></div>
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-shopping-bag"></i></div><h4>ТЦ «Мегасити»</h4><p>Всего 5 минут на автомобиле. Магазины, рестораны, кинотеатр.</p></div>
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-graduation-cap"></i></div><h4>Самарский университет</h4><p>3 минуты до ведущего вуза региона.</p></div>
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-plane"></i></div><h4>Аэропорт</h4><p>40 минут до международного аэропорта Курумоч.</p></div>
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-water"></i></div><h4>Набережная</h4><p>18 минут до живописной набережной Волги.</p></div>
+                <div class="adv-card fade-in"><div class="adv-icon"><i class="fas fa-city"></i></div><h4>Центр города</h4><p>Географический центр Самары. Вся инфраструктура рядом.</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Галерея</h2><p>Атмосфера, в которой хочется жить</p></div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in"><img src="https://i.ibb.co/PsFbWBBd/2026-12-13-195011.png" alt="Территория поселка Ударник"></div>
+                <div class="gallery-item fade-in"><img src="https://i.ibb.co/mFqdSs2h/XXXL-1.png" alt="Коттеджный поселок Ударник"></div>
+                <div class="gallery-item fade-in"><img src="https://i.ibb.co/LhHnB4T8/L-height.webp" alt="Дом в поселке Ударник"></div>
+            </div>
+        </div>
+    </section>
+    <section class="insta-block">
+        <div class="container">
+            <div class="insta-inner fade-in">
+                <div class="insta-text"><span class="insta-label">Мы в In***gram*</span><span class="insta-handle">@udarnik_navolge</span></div>
+                <p class="insta-disclaimer">* Социальная сеть принадлежит компании Meta Platforms Inc., деятельность которой признана экстремистской и запрещена на территории Российской Федерации.</p>
+            </div>
+        </div>
+    </section>
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <div class="contacts-inner fade-in">
+                <h2>Свяжитесь с нами</h2>
+                <p>Забронируйте дом мечты или задайте любой вопрос — мы всегда на связи</p>
+                <a href="tel:+79277061004" class="contact-phone-big"><i class="fas fa-phone-alt"></i> +7 (927) 706-10-04</a>
+                <div class="contact-details"><div class="contact-details-item"><i class="fas fa-map-marker-alt"></i><span>г. Самара, 1-я просека, 16к42</span></div></div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">УДАРНИК<span>.</span></div>
+                <div class="footer-phone">+7 (927) 706-10-04</div>
+                <div>г. Самара, 1-я просека, 16к42</div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Коттеджный поселок «Ударник». Все права защищены.</p>
+                <p style="margin-top: 5px; opacity: 0.7;">Информация на сайте не является публичной офертой.</p>
+                <p style="margin-top: 5px; opacity: 0.7;"><a href="privacy.html">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+    </footer>
+    <a href="tel:+79277061004" class="floating-call" aria-label="Позвонить"><i class="fas fa-phone-alt"></i></a>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('nav');
+        const navLinks = nav.querySelectorAll('a');
+        mobileMenuBtn.addEventListener('click', () => { nav.classList.toggle('active'); const icon = mobileMenuBtn.querySelector('i'); icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); });
+        navLinks.forEach(link => { link.addEventListener('click', () => { nav.classList.remove('active'); const icon = mobileMenuBtn.querySelector('i'); icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }); });
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 50); });
+        const fadeObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); fadeObserver.unobserve(entry.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const href = this.getAttribute('href'); if (href !== '#') { e.preventDefault(); const target = document.querySelector(href); if (target) { const headerHeight = header.offsetHeight; const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight; window.scrollTo({ top: targetPosition, behavior: 'smooth' }); } } }); });
+    </script>
+</body>
+</html>
